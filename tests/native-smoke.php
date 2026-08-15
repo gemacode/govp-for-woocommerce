@@ -1,5 +1,5 @@
 <?php
-/** Native smoke checks executed by WP-CLI inside wp-env. */
+/** Native smoke checks executed by WP-CLI in the disposable Docker shop. */
 
 if ( ! defined( 'ABSPATH' ) || ! class_exists( 'WooCommerce' ) ) {
 	throw new RuntimeException( 'WordPress and WooCommerce must be loaded.' );
