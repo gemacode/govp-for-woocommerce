@@ -1,0 +1,20 @@
+{
+  "name": "govp-for-woocommerce",
+  "version": "0.1.0",
+  "private": true,
+  "license": "GPL-2.0-or-later",
+  "scripts": {
+    "env:start": "wp-env start --update",
+    "env:stop": "wp-env stop",
+    "lint:php": "find . -path ./node_modules -prune -o -path ./vendor -prune -o -name '*.php' -print0 | xargs -0 -n1 php -l",
+    "test:native": "wp-env run cli --env-cwd=wp-content/plugins/govp-for-woocommerce wp eval-file tests/native-smoke.php",
+    "check": "npm run lint:php && npm run test:native",
+    "package": "node scripts/package.mjs"
+  },
+  "devDependencies": {
+    "@wordpress/env": "11.13.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
