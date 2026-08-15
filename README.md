@@ -18,19 +18,18 @@ connector token created at `partners.gemacode.org/exchange/conectar`.
 
 ## Native development environment
 
-Docker and Node.js are required. The checked-in `wp-env` configuration installs
-the current stable WordPress and WooCommerce and mounts this repository as a plugin.
+Docker and Node.js are required. The checked-in Compose environment uses the
+official WordPress, WordPress CLI and MariaDB images, installs current WooCommerce
+and mounts this repository as a plugin.
 
 ```bash
 npm ci
-npm run env:start
 npm run test:native
-npm run env:stop
 ```
 
-WordPress is then available at <http://localhost:8888> (`admin` / `password`).
-The native smoke test creates a real WooCommerce order, verifies plugin hooks and
-checks encrypted token round trips inside WordPress.
+The native smoke test creates a disposable WordPress installation, installs
+WooCommerce, creates a real order, verifies plugin hooks, checks encrypted token
+round trips and removes all containers and volumes when it finishes.
 
 ## Release check
 
@@ -43,4 +42,3 @@ The ZIP is written to `dist/`. No credentials or user data are included.
 
 Licensed under GPL-2.0-or-later. See [CONTRIBUTING.md](./CONTRIBUTING.md) and
 [SECURITY.md](./SECURITY.md).
-

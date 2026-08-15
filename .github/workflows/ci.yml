@@ -30,7 +30,4 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run env:start
       - run: npm run test:native
-      - if: always()
-        run: npm run env:stop
